@@ -1,0 +1,5 @@
+
+Route::middleware(['{{ middlewareStr }}'])
+    ->group(function () {
+        Route::resource('{{ routePrefix }}', {{ controllerClass }}::class);
+    });

@@ -1,0 +1,210 @@
+/* ============================================================
+   CRUD Generator — Main Theme Stylesheet
+   Preset : dark
+   App    : Laravel
+   ============================================================ */
+
+/* ── Base ──────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family:      var(--font-family);
+    font-size:        var(--font-size-base);
+    color:            var(--text-primary);
+    background-color: var(--page-bg);
+    margin:           0;
+    padding-top:      var(--navbar-height);
+    transition:       background-color var(--transition-base);
+}
+
+/* ── Navbar ────────────────────────────────────────────────── */
+.navbar-theme {
+    position:         fixed;
+    top:              0;
+    left:             0;
+    right:            0;
+    height:           var(--navbar-height);
+    background-color: var(--navbar-bg);
+    color:            var(--navbar-color);
+    z-index:          var(--z-navbar);
+    border-bottom:    1px solid rgba(0,0,0,0.1);
+}
+
+.navbar-theme .navbar-brand,
+.navbar-theme .text-theme {
+    color: var(--navbar-color) !important;
+}
+
+.navbar-theme .btn-link:hover {
+    opacity: 0.8;
+}
+
+.avatar-circle {
+    width:            34px;
+    height:           34px;
+    border-radius:    50%;
+    background-color: rgba(255,255,255,0.2);
+    color:            var(--navbar-color);
+    display:          flex;
+    align-items:      center;
+    justify-content:  center;
+    font-weight:      600;
+    font-size:        0.85rem;
+}
+
+/* ── Sidebar ───────────────────────────────────────────────── */
+#sidebar-wrapper {
+    width:            var(--sidebar-width);
+    min-height:       calc(100vh - var(--navbar-height));
+    background-color: var(--sidebar-bg);
+    color:            var(--sidebar-color);
+    position:         fixed;
+    top:              var(--navbar-height);
+    left:             0;
+    bottom:           0;
+    z-index:          var(--z-sidebar);
+    transition:       width var(--transition-base), transform var(--transition-base);
+    overflow-y:       auto;
+    overflow-x:       hidden;
+}
+
+#sidebar-wrapper.collapsed {
+    width: var(--sidebar-collapsed);
+}
+
+#sidebar-wrapper.collapsed .sidebar-brand-text,
+#sidebar-wrapper.collapsed .sidebar-section-label,
+#sidebar-wrapper.collapsed .nav-link span {
+    display: none;
+}
+
+.sidebar-link {
+    color:        var(--sidebar-color) !important;
+    border-radius:var(--border-radius);
+    padding:      0.5rem 0.75rem;
+    transition:   background-color var(--transition-fast), color var(--transition-fast);
+    white-space:  nowrap;
+    overflow:     hidden;
+}
+
+.sidebar-link:hover {
+    background-color: var(--sidebar-hover-bg);
+    color:            #fff !important;
+}
+
+.sidebar-link.active {
+    background-color: var(--sidebar-active-bg) !important;
+    color:            var(--sidebar-active-color) !important;
+    font-weight:      600;
+}
+
+.sidebar-divider {
+    border-color: rgba(255,255,255,0.1);
+}
+
+/* ── Page Content ──────────────────────────────────────────── */
+#page-content-wrapper {
+    margin-left:  var(--sidebar-width);
+    transition:   margin-left var(--transition-base);
+    min-height:   calc(100vh - var(--navbar-height));
+}
+
+#sidebar-wrapper.collapsed ~ #page-content-wrapper {
+    margin-left: var(--sidebar-collapsed);
+}
+
+/* ── Cards ─────────────────────────────────────────────────── */
+.card {
+    background-color: var(--card-bg);
+    border:           1px solid var(--card-border);
+    border-radius:    var(--card-radius);
+    box-shadow:       var(--card-shadow);
+}
+
+/* ── Tables ────────────────────────────────────────────────── */
+.table {
+    color: var(--text-primary);
+}
+
+.table-light th {
+    background-color: var(--theme-gray-50);
+    color:            var(--text-secondary);
+    font-size:        0.8125rem;
+    text-transform:   uppercase;
+    letter-spacing:   0.04em;
+    font-weight:      600;
+    border-bottom:    2px solid var(--border-color);
+}
+
+/* ── Buttons ───────────────────────────────────────────────── */
+.btn-primary {
+    background-color: var(--theme-primary);
+    border-color:     var(--theme-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--theme-primary-dark);
+    border-color:     var(--theme-primary-dark);
+}
+
+/* ── Forms ─────────────────────────────────────────────────── */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--theme-primary);
+    box-shadow:   0 0 0 0.2rem var(--theme-primary-light);
+}
+
+/* ── Footer ────────────────────────────────────────────────── */
+.footer-theme {
+    background-color: var(--card-bg);
+    border-top:       1px solid var(--border-color);
+}
+
+.footer-link {
+    color:           var(--theme-primary);
+    text-decoration: none;
+}
+
+.footer-link:hover {
+    text-decoration: underline;
+}
+
+/* ── Guest Layout ──────────────────────────────────────────── */
+.guest-layout {
+    background: linear-gradient(135deg, var(--theme-primary-light), var(--theme-gray-100));
+}
+
+.guest-card {
+    width:            100%;
+    max-width:        420px;
+    background-color: var(--card-bg);
+    border-radius:    var(--card-radius);
+    box-shadow:       var(--shadow-lg);
+    padding:          2rem;
+}
+
+.guest-logo {
+    color:           var(--theme-primary);
+    text-decoration: none;
+}
+
+/* ── Utilities ─────────────────────────────────────────────── */
+.text-theme   { color: var(--text-primary) !important; }
+.bg-theme     { background-color: var(--page-bg) !important; }
+.border-theme { border-color: var(--border-color) !important; }
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 991.98px) {
+    #sidebar-wrapper {
+        transform: translateX(-100%);
+    }
+
+    #sidebar-wrapper.mobile-open {
+        transform: translateX(0);
+    }
+
+    #page-content-wrapper {
+        margin-left: 0 !important;
+    }
+}

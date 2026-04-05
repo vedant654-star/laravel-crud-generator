@@ -1,0 +1,174 @@
+/* ============================================================
+   CMS Theme — Main Stylesheet
+   Site : Laravel
+   ============================================================ */
+
+/* ── Base ──────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family:      var(--cms-font-body);
+    font-size:        var(--cms-font-size);
+    line-height:      var(--cms-line-height);
+    color:            var(--cms-body-color);
+    background-color: var(--cms-body-bg);
+    margin:           0;
+}
+
+a {
+    color:           var(--cms-link);
+    text-decoration: none;
+    transition:      color var(--cms-transition);
+}
+a:hover { color: var(--cms-link-hover); text-decoration: underline; }
+
+img { max-width: 100%; height: auto; }
+
+/* ── Header ────────────────────────────────────────────────── */
+.cms-header {
+    background-color: var(--cms-header-bg);
+    border-bottom:    1px solid var(--cms-header-border);
+    padding:          1rem 0;
+}
+
+.site-title { font-family: var(--cms-font-heading); font-size: 1.75rem; font-weight: 700; margin: 0; }
+.site-title-link { color: var(--cms-gray-900); text-decoration: none; }
+.site-title-link:hover { color: var(--cms-primary); text-decoration: none; }
+.site-description { font-size: 0.875rem; color: var(--cms-muted); margin: 0; }
+
+/* ── Navigation ────────────────────────────────────────────── */
+.cms-navbar {
+    background-color: var(--cms-nav-bg);
+    padding:          0;
+}
+
+.cms-navbar .nav-link {
+    color:   var(--cms-nav-color) !important;
+    padding: 1rem 1.25rem;
+    font-family: var(--cms-font-ui);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color var(--cms-transition);
+}
+
+.cms-navbar .nav-link:hover,
+.cms-navbar .nav-link.active {
+    background-color: var(--cms-nav-hover);
+}
+
+.cms-navbar .dropdown-menu {
+    border:     0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-radius: 0.375rem;
+}
+
+/* ── Main Content ──────────────────────────────────────────── */
+.cms-main { padding: 3rem 0; }
+
+/* ── Post Cards ────────────────────────────────────────────── */
+.post-card {
+    background:    var(--cms-card-bg);
+    border:        1px solid var(--cms-card-border) !important;
+    border-radius: var(--cms-card-radius);
+    box-shadow:    var(--cms-card-shadow);
+    transition:    transform var(--cms-transition), box-shadow var(--cms-transition);
+    overflow:      hidden;
+}
+
+.post-card:hover {
+    transform:  translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+.post-title { font-family: var(--cms-font-heading); font-weight: 700; }
+.post-meta  { font-family: var(--cms-font-ui); }
+
+/* ── Single Post Content ───────────────────────────────────── */
+.cms-content {
+    font-size:   1.0625rem;
+    line-height: 1.8;
+}
+
+.cms-content h2,
+.cms-content h3,
+.cms-content h4 {
+    font-family: var(--cms-font-heading);
+    font-weight: 700;
+    margin-top:  2rem;
+    margin-bottom: 1rem;
+}
+
+.cms-content p       { margin-bottom: 1.5rem; }
+.cms-content img     { border-radius: 0.375rem; margin: 1.5rem 0; }
+.cms-content pre     { background: var(--cms-gray-900); color: var(--cms-gray-100); padding: 1.25rem; border-radius: 0.375rem; overflow-x: auto; }
+.cms-content code    { background: var(--cms-gray-100); padding: 0.125rem 0.375rem; border-radius: 0.25rem; font-size: 0.875em; }
+.cms-content pre code{ background: transparent; padding: 0; }
+.cms-content blockquote {
+    border-left: 4px solid var(--cms-primary);
+    padding:     1rem 1.5rem;
+    margin:      1.5rem 0;
+    background:  var(--cms-gray-50);
+    border-radius: 0 0.375rem 0.375rem 0;
+    font-style:  italic;
+}
+
+/* ── Sidebar ───────────────────────────────────────────────── */
+.cms-sidebar { font-family: var(--cms-font-ui); }
+
+.widget-title {
+    font-family:    var(--cms-font-heading);
+    font-size:      var(--cms-widget-title-size);
+    font-weight:    var(--cms-widget-title-weight);
+    text-transform: var(--cms-widget-title-transform);
+    letter-spacing: var(--cms-widget-title-spacing);
+    color:          var(--cms-gray-700);
+    padding-bottom: 0.75rem;
+    border-bottom:  2px solid var(--cms-primary);
+    margin-bottom:  1rem;
+}
+
+/* ── Footer ────────────────────────────────────────────────── */
+.cms-footer {
+    background-color: var(--cms-footer-bg);
+    color:            var(--cms-footer-color);
+}
+
+.footer-widget-title {
+    font-family: var(--cms-font-heading);
+    font-size:   1rem;
+    font-weight: 600;
+    color:       var(--cms-white);
+    margin-bottom: 1rem;
+}
+
+.footer-link        { color: var(--cms-footer-link); text-decoration: none; }
+.footer-link:hover  { color: var(--cms-white); }
+.footer-divider     { border-color: var(--cms-footer-border); }
+
+/* ── 404 Error ─────────────────────────────────────────────── */
+.error-404-content .error-code { color: var(--cms-primary); opacity: 0.15; font-size: 10rem; }
+
+/* ── Pagination ────────────────────────────────────────────── */
+.pagination .page-link       { color: var(--cms-primary); }
+.pagination .page-item.active .page-link {
+    background-color: var(--cms-primary);
+    border-color:     var(--cms-primary);
+}
+
+/* ── Featured Post ─────────────────────────────────────────── */
+.featured-post { padding-bottom: 2rem; }
+.section-title { font-family: var(--cms-font-heading); font-weight: 700; font-size: 1.25rem; }
+
+/* ── Archive ───────────────────────────────────────────────── */
+.archive-title  { font-family: var(--cms-font-heading); font-weight: 700; }
+.archive-header { padding-bottom: 1rem; }
+
+/* ── Tag Cloud ─────────────────────────────────────────────── */
+.tag-cloud a { font-size: 0.8125rem; transition: background-color var(--cms-transition), color var(--cms-transition); }
+.tag-cloud a:hover { background-color: var(--cms-primary) !important; color: white !important; }
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 767.98px) {
+    .cms-main  { padding: 2rem 0; }
+    .cms-footer .row > div:not(:last-child) { margin-bottom: 2rem; }
+}

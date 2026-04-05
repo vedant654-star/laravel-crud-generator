@@ -1,0 +1,50 @@
+<?php
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Theme Preset
+    |--------------------------------------------------------------------------
+    | Available presets: default, dark, light, minimal, corporate
+    */
+    'preset' => '{{ preset }}',
+
+    /*
+    |--------------------------------------------------------------------------
+    | Application Name (displayed in navbar & footer)
+    |--------------------------------------------------------------------------
+    */
+    'app_name' => '{{ appName }}',
+
+    /*
+    |--------------------------------------------------------------------------
+    | Primary Brand Color
+    |--------------------------------------------------------------------------
+    */
+    'primary_color' => '{{ primaryColor }}',
+
+    /*
+    |--------------------------------------------------------------------------
+    | Load Views
+    |--------------------------------------------------------------------------
+    | Set to true to auto-load the package's theme views.
+    */
+    'load_views' => true,
+
+    /*
+    |--------------------------------------------------------------------------
+    | Sidebar Navigation Links
+    |--------------------------------------------------------------------------
+    | Dynamically populate the sidebar with your CRUD resource links.
+    |
+    | Example:
+    |   ['label' => 'Posts', 'route' => '/posts', 'icon' => 'fas fa-file-alt'],
+    */
+    'sidebar_links' => [
+        // ['label' => 'Posts',    'route' => '/posts',    'icon' => 'fas fa-file-alt'],
+        // ['label' => 'Users',    'route' => '/users',    'icon' => 'fas fa-users'],
+        // ['label' => 'Settings', 'route' => '/settings', 'icon' => 'fas fa-cog'],
+    ],
+
+];

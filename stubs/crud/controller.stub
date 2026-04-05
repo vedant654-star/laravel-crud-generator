@@ -1,0 +1,101 @@
+<?php
+
+namespace {{ namespace }};
+
+use {{ modelNamespace }}\{{ modelName }};
+use {{ requestNamespace }}\{{ storeRequestClass }};
+use {{ requestNamespace }}\{{ updateRequestClass }};
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
+
+class {{ controllerName }} extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index(Request $request)
+    {
+        if ($request->ajax()) {
+            ${{ modelVariables }} = {{ modelName }}::latest()->paginate(10);
+            return response()->json([
+                'success' => true,
+                'data'    => ${{ modelVariables }},
+            ]);
+        }
+
+        return view('{{ viewPrefix }}.index');
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view('{{ viewPrefix }}.create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store({{ storeRequestClass }} $request): JsonResponse
+    {
+        ${{ modelVariable }} = {{ modelName }}::create($request->validated());
+
+        return response()->json([
+            'success' => true,
+            'message' => '{{ modelName }} created successfully.',
+            'data'    => ${{ modelVariable }},
+        ], 201);
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show({{ modelName }} ${{ modelVariable }})
+    {
+        if (request()->ajax()) {
+            return response()->json([
+                'success' => true,
+                'data'    => ${{ modelVariable }},
+            ]);
+        }
+
+        return view('{{ viewPrefix }}.show', compact('{{ modelVariable }}'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit({{ modelName }} ${{ modelVariable }})
+    {
+        return view('{{ viewPrefix }}.edit', compact('{{ modelVariable }}'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update({{ updateRequestClass }} $request, {{ modelName }} ${{ modelVariable }}): JsonResponse
+    {
+        ${{ modelVariable }}->update($request->validated());
+
+        return response()->json([
+            'success' => true,
+            'message' => '{{ modelName }} updated successfully.',
+            'data'    => ${{ modelVariable }},
+        ]);
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy({{ modelName }} ${{ modelVariable }}): JsonResponse
+    {
+        ${{ modelVariable }}->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => '{{ modelName }} deleted successfully.',
+        ]);
+    }
+}

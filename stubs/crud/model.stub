@@ -1,0 +1,17 @@
+<?php
+
+namespace {{ namespace }};
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+{{ useSoftDeletes }}
+class {{ modelName }} extends Model
+{
+    use HasFactory;
+{{ softDeleteTrait }}
+    protected $table = '{{ tableName }}';
+
+    protected $fillable = {{ fillable }};
+
+    protected $casts = {{ casts }};
+}

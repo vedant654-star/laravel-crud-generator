@@ -1,0 +1,79 @@
+@extends('layouts.app')
+
+@section('title', 'Edit {{ titleSingular }}')
+
+@section('content')
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Edit {{ titleSingular }}</h1>
+        <a href="{{ route('{{ routePrefix }}.index') }}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-1"></i> Back
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            {{-- Alert --}}
+            <div id="form-alert" class="d-none"></div>
+
+            <form id="edit-form">
+                @csrf
+                @method('PUT')
+
+{{ formFields }}
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-warning" id="submit-btn">
+                        <i class="fas fa-save me-1"></i> Update
+                    </button>
+                    <a href="{{ route('{{ routePrefix }}.index') }}" class="btn btn-light ms-2">Cancel</a>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+</div>
+@endsection
+
+@push('scripts')
+<script>
+    document.getElementById('edit-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const btn   = document.getElementById('submit-btn');
+        const alert = document.getElementById('form-alert');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Updating...';
+
+        const data = new FormData(this);
+
+        fetch("{{ route('{{ routePrefix }}.update', ${{ modelVariable }}->id) }}", {
+            method: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                'X-Requested-With': 'XMLHttpRequest',
+            },
+            body: data,
+        })
+        .then(res => res.json())
+        .then(response => {
+            if (response.success) {
+                window.location.href = "{{ route('{{ routePrefix }}.index') }}";
+            } else {
+                alert.className = 'alert alert-danger';
+                alert.innerHTML = Object.values(response.errors || {}).flat().join('<br>');
+                alert.classList.remove('d-none');
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-save me-1"></i> Update';
+            }
+        })
+        .catch(() => {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-save me-1"></i> Update';
+        });
+    });
+</script>
+@endpush

@@ -1,0 +1,77 @@
+/* ============================================================
+   CMS Theme — CSS Variables
+   Site : Laravel
+   ============================================================ */
+
+:root {
+    /* Brand */
+    --cms-primary:        #1a56db;
+    --cms-primary-dark:   color-mix(in srgb, #1a56db 75%, black);
+    --cms-primary-light:  color-mix(in srgb, #1a56db 15%, white);
+    --cms-accent:         #ff5a1f;
+    --cms-accent-dark:    color-mix(in srgb, #ff5a1f 75%, black);
+
+    /* Neutrals */
+    --cms-white:          #ffffff;
+    --cms-gray-50:        #f9fafb;
+    --cms-gray-100:       #f3f4f6;
+    --cms-gray-200:       #e5e7eb;
+    --cms-gray-300:       #d1d5db;
+    --cms-gray-400:       #9ca3af;
+    --cms-gray-500:       #6b7280;
+    --cms-gray-700:       #374151;
+    --cms-gray-800:       #1f2937;
+    --cms-gray-900:       #111827;
+
+    /* Typography */
+    --cms-font-body:      'Georgia', 'Times New Roman', serif;
+    --cms-font-heading:   'Inter', system-ui, sans-serif;
+    --cms-font-ui:        'Inter', system-ui, sans-serif;
+    --cms-font-size:      1rem;
+    --cms-line-height:    1.75;
+
+    /* Layout */
+    --cms-container:      1200px;
+    --cms-content-width:  720px;
+    --cms-sidebar-width:  300px;
+    --cms-header-height:  80px;
+
+    /* Colors */
+    --cms-body-bg:        var(--cms-white);
+    --cms-body-color:     var(--cms-gray-800);
+    --cms-muted:          var(--cms-gray-500);
+    --cms-border:         var(--cms-gray-200);
+    --cms-link:           var(--cms-primary);
+    --cms-link-hover:     var(--cms-primary-dark);
+
+    /* Header */
+    --cms-header-bg:      var(--cms-white);
+    --cms-header-border:  var(--cms-border);
+
+    /* Navbar */
+    --cms-nav-bg:         var(--cms-primary);
+    --cms-nav-color:      #ffffff;
+    --cms-nav-hover:      rgba(255,255,255,0.15);
+    --cms-nav-active:     rgba(255,255,255,0.25);
+
+    /* Cards */
+    --cms-card-bg:        var(--cms-white);
+    --cms-card-border:    var(--cms-border);
+    --cms-card-radius:    0.5rem;
+    --cms-card-shadow:    0 2px 8px rgba(0,0,0,0.07);
+
+    /* Footer */
+    --cms-footer-bg:      var(--cms-gray-900);
+    --cms-footer-color:   var(--cms-gray-300);
+    --cms-footer-link:    var(--cms-gray-400);
+    --cms-footer-border:  rgba(255,255,255,0.1);
+
+    /* Widgets */
+    --cms-widget-title-size:   1rem;
+    --cms-widget-title-weight: 700;
+    --cms-widget-title-transform: uppercase;
+    --cms-widget-title-spacing: 0.08em;
+
+    /* Transitions */
+    --cms-transition: 200ms ease;
+}

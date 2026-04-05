@@ -1,0 +1,122 @@
+/* ============================================================
+   CRUD Generator Theme — CSS Variables
+   Preset: {{ preset }}
+   Primary Color: {{ primaryColor }}
+   App: {{ appName }}
+   ============================================================ */
+
+:root {
+    /* Brand Colors */
+    --theme-primary:        {{ primaryColor }};
+    --theme-primary-dark:   color-mix(in srgb, {{ primaryColor }} 80%, black);
+    --theme-primary-light:  color-mix(in srgb, {{ primaryColor }} 20%, white);
+    --theme-primary-rgb:    52, 144, 220;
+
+    /* Neutral Palette */
+    --theme-white:          #ffffff;
+    --theme-gray-50:        #f9fafb;
+    --theme-gray-100:       #f3f4f6;
+    --theme-gray-200:       #e5e7eb;
+    --theme-gray-300:       #d1d5db;
+    --theme-gray-400:       #9ca3af;
+    --theme-gray-500:       #6b7280;
+    --theme-gray-600:       #4b5563;
+    --theme-gray-700:       #374151;
+    --theme-gray-800:       #1f2937;
+    --theme-gray-900:       #111827;
+
+    /* Semantic Colors */
+    --theme-success:        #10b981;
+    --theme-warning:        #f59e0b;
+    --theme-danger:         #ef4444;
+    --theme-info:           #3b82f6;
+
+    /* Navbar */
+    --navbar-bg:            var(--theme-primary);
+    --navbar-color:         #ffffff;
+    --navbar-height:        60px;
+
+    /* Sidebar */
+    --sidebar-width:        260px;
+    --sidebar-collapsed:    70px;
+    --sidebar-bg:           var(--theme-gray-800);
+    --sidebar-color:        var(--theme-gray-300);
+    --sidebar-active-bg:    var(--theme-primary);
+    --sidebar-active-color: #ffffff;
+    --sidebar-hover-bg:     rgba(255,255,255,0.08);
+
+    /* Page / Content */
+    --page-bg:              var(--theme-gray-100);
+    --card-bg:              var(--theme-white);
+    --card-border:          var(--theme-gray-200);
+    --card-radius:          0.5rem;
+    --card-shadow:          0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+
+    /* Typography */
+    --font-family:          'Inter', system-ui, -apple-system, sans-serif;
+    --font-size-base:       0.9375rem;
+    --text-primary:         var(--theme-gray-800);
+    --text-secondary:       var(--theme-gray-500);
+    --text-muted:           var(--theme-gray-400);
+
+    /* Borders & Radius */
+    --border-color:         var(--theme-gray-200);
+    --border-radius-sm:     0.25rem;
+    --border-radius:        0.375rem;
+    --border-radius-lg:     0.5rem;
+    --border-radius-xl:     0.75rem;
+
+    /* Transitions */
+    --transition-fast:      150ms ease;
+    --transition-base:      250ms ease;
+    --transition-slow:      400ms ease;
+
+    /* Shadows */
+    --shadow-sm:            0 1px 2px rgba(0,0,0,0.05);
+    --shadow:               0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md:            0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+    --shadow-lg:            0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05);
+
+    /* Z-index layers */
+    --z-sidebar:            100;
+    --z-navbar:             200;
+    --z-modal:              1050;
+    --z-toast:              1100;
+}
+
+/* ── Dark preset overrides ─────────────────────────────────── */
+.theme-dark {
+    --page-bg:       var(--theme-gray-900);
+    --card-bg:       var(--theme-gray-800);
+    --card-border:   var(--theme-gray-700);
+    --text-primary:  var(--theme-gray-100);
+    --text-secondary:var(--theme-gray-400);
+    --border-color:  var(--theme-gray-700);
+    --navbar-bg:     var(--theme-gray-900);
+    --sidebar-bg:    #0f172a;
+}
+
+/* ── Light preset overrides ────────────────────────────────── */
+.theme-light {
+    --sidebar-bg:    var(--theme-white);
+    --sidebar-color: var(--theme-gray-700);
+    --sidebar-hover-bg: var(--theme-gray-100);
+}
+
+/* ── Minimal preset overrides ──────────────────────────────── */
+.theme-minimal {
+    --sidebar-width: 220px;
+    --navbar-bg:     var(--theme-white);
+    --navbar-color:  var(--theme-gray-800);
+    --card-shadow:   none;
+    --card-border:   var(--theme-gray-200);
+}
+
+/* ── Corporate preset overrides ────────────────────────────── */
+.theme-corporate {
+    --theme-primary:      #1e3a5f;
+    --navbar-bg:          #1e3a5f;
+    --sidebar-bg:         #162d4a;
+    --card-radius:        0.25rem;
+    --border-radius:      0.25rem;
+}
